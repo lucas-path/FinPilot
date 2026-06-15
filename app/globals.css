@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 22 34 51;
+  --paper: 247 243 233;
+  --accent: 21 111 101;
+  --signal: 229 138 27;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: rgb(var(--ink));
+  font-family: var(--font-body), sans-serif;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(21, 111, 101, 0.16), transparent 44%),
+    radial-gradient(circle at 84% 12%, rgba(229, 138, 27, 0.18), transparent 39%),
+    linear-gradient(140deg, rgb(247, 243, 233), rgb(236, 246, 248));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(10px);
+  background: rgba(247, 243, 233, 0.9);
+  border-bottom: 1px solid rgba(21, 111, 101, 0.15);
+}
+
+.site-header-inner {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-brand {
+  font-family: var(--font-heading), serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: 1rem;
+}
+
+.site-nav a {
+  border: 1px solid rgba(21, 111, 101, 0.18);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(var(--ink), 0.9);
+}
+
+.site-nav a:hover {
+  transform: translateY(-1px);
+  border-color: rgba(21, 111, 101, 0.3);
+}
+
+.site-admin-link {
+  margin-left: auto;
+  border: 1px solid rgba(21, 111, 101, 0.2);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.site-footer {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+  color: rgba(var(--ink), 0.62);
+  font-size: 0.8rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), serif;
+  letter-spacing: -0.02em;
+}
+
+main {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1.25rem 0 3rem;
+}
+
+@media (max-width: 960px) {
+  .site-header-inner {
+    min-height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0.8rem 0;
+  }
+
+  .site-nav {
+    margin-left: 0;
+  }
+
+  .site-admin-link {
+    margin-left: 0;
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}

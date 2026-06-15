@@ -1,0 +1,48 @@
+{
+  "name": "finpilot-semantic-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:site": "next dev",
+    "dev:studio": "npm run dev --prefix apps/studio",
+    "build": "next build",
+    "build:studio": "npm run build --prefix apps/studio",
+    "start": "next start",
+    "lint": "next lint",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "check:framework-boundary": "tsx scripts/check-framework-boundary.ts",
+    "typecheck:framework": "tsc -p packages/framework/tsconfig.json --noEmit",
+    "typecheck:studio": "tsc -p packages/studio/tsconfig.json --noEmit",
+    "validate:framework": "npm run check:framework-boundary && npm run typecheck:framework",
+    "validate:backend": "tsx scripts/validate-backend-contracts.ts",
+    "validate:runtime": "npm run lint; npm run typecheck:studio; npm run build; npm run validate:backend"
+  },
+  "dependencies": {
+    "@ai-sdk/groq": "^3.0.39",
+    "@prisma/client": "^6.13.0",
+    "@upstash/redis": "^1.35.3",
+    "ai": "^6.0.197",
+    "framer-motion": "^11.12.0",
+    "gray-matter": "^4.0.3",
+    "next": "15.5.19",
+    "prisma": "^6.13.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "redis": "^4.7.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.13",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "15.5.19",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "tsx": "^4.22.4",
+    "typescript": "^5.7.2"
+  }
+}

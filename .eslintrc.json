@@ -1,0 +1,23 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "overrides": [
+    {
+      "files": ["packages/framework/src/**/*.ts", "packages/framework/src/**/*.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              "@/app/*",
+              "@/components/*",
+              "@/lib/content/*",
+              "@/lib/intent/*",
+              "@/lib/monitoring/*",
+              "@/lib/support/*"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

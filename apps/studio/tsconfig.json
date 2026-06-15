@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@finpilot/framework": ["../../packages/framework/src/index.ts"],
+      "@finpilot/framework/*": ["../../packages/framework/src/*"],
+      "@finpilot/studio": ["../../packages/studio/src/index.ts"],
+      "@finpilot/studio/*": ["../../packages/studio/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@finpilot/framework",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./backend/validation": "./src/backend/validation.ts",
+    "./backend/contracts": "./src/backend/contracts.ts",
+    "./backend/providers": "./src/backend/providers.ts",
+    "./backend/restArticleProvider": "./src/backend/restArticleProvider.ts",
+    "./backend/restSectionProvider": "./src/backend/restSectionProvider.ts",
+    "./types/schema": "./src/types/schema.ts",
+    "./planner/plannerService": "./src/planner/plannerService.ts",
+    "./planner/contract": "./src/planner/contract.ts",
+    "./planner/prompt": "./src/planner/prompt.ts",
+    "./workflows": "./src/workflows/index.ts",
+    "./admin/configTypes": "./src/admin/configTypes.ts",
+    "./admin/configStore": "./src/admin/configStore.ts",
+    "./admin/configStorePrisma": "./src/admin/configStorePrisma.ts",
+    "./admin/viewRuntimeResolver": "./src/admin/viewRuntimeResolver.ts",
+    "./cache/schemaCache": "./src/cache/schemaCache.ts",
+    "./cache/cacheKeys": "./src/cache/cacheKeys.ts",
+    "./content/pageSections": "./src/content/pageSections.ts",
+    "./content/contentService": "./src/content/contentService.ts",
+    "./support/search": "./src/support/search.ts"
+    ,"./intent/normalizeIntent": "./src/intent/normalizeIntent.ts"
+    ,"./monitoring/planMonitor": "./src/monitoring/planMonitor.ts"
+  }
+}

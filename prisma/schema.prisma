@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SiteSettings {
+  siteId       String       @id
+  siteName     String
+  activeLayout String
+  websiteZone  String
+  authZone     String
+  platformZone String
+  layouts      SiteLayout[]
+}
+
+model SiteLayout {
+  id             String @id
+  label          String
+  maxWidth       String
+  headerStyle    String
+  contentWidth   String
+  sectionGap     String
+  animationStyle String
+  siteId         String
+  site           SiteSettings @relation(fields: [siteId], references: [siteId], onDelete: Cascade)
+}
+
+model View {
+  id             String         @id
+  title          String
+  layout         String
+  layoutTemplate String
+  sections       ViewComponent[]
+  intentVariants IntentVariant[]
+  publication    ViewPublication?
+}
+
+model ViewComponent {
+  id             String
+  viewId         String
+  component      String
+  dataSource     String
+  style          String
+  workflow       String?
+  columns        Int?
+  animation      String?
+  ord            Int
+  priority       Int
+  dependsOn      Json
+  intentPriority Json
+  view           View @relation(fields: [viewId], references: [id], onDelete: Cascade)
+
+  @@id([viewId, id])
+  @@index([viewId, ord])
+}
+
+model IntentVariant {
+  id           String
+  viewId       String
+  intent       String
+  sectionOrder Json
+  view         View @relation(fields: [viewId], references: [id], onDelete: Cascade)
+
+  @@id([viewId, id])
+  @@index([viewId])
+}
+
+model ViewPublication {
+  viewId       String   @id
+  isPublished  Boolean  @default(false)
+  publishedAt  DateTime?
+  updatedAt    DateTime @updatedAt
+  view         View     @relation(fields: [viewId], references: [id], onDelete: Cascade)
+}
+
+model ComponentDefinition {
+  id       String             @id
+  type     String
+  props    Json
+  variants ComponentVariant[]
+}
+
+model ComponentVariant {
+  id          String @id
+  componentId String
+  name        String
+  tokens      Json
+  component   ComponentDefinition @relation(fields: [componentId], references: [id], onDelete: Cascade)
+
+  @@index([componentId])
+}
+
+model Workflow {
+  id          String @id
+  name        String
+  description String
+  enabled     Boolean @default(true)
+}
+
+model Layout {
+  id             String @id
+  name           String
+  structure      Json
+  animationStyle String?
+}
+
+model Theme {
+  id          String @id
+  name        String
+  colors      Json
+  typography  Json
+  radius      Json
+  shadows     Json
+  motion      Json
+}
+
+model IntentRule {
+  id           String @id
+  phrase       String
+  normalizedTo String
+  viewId       String
+}
+
+model ContentEntry {
+  id       String @id
+  kind     String
+  slug     String?
+  payload  Json
+  version  String?
+}
